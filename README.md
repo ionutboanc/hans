@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="frontend/public/logo.jpg" alt="H.A.N.S." width="720" />
+  <img src="docs/assets/hans-logo.png" alt="H.A.N.S." width="720" />
 </p>
 
 <p align="center">
@@ -17,6 +17,22 @@ H.A.N.S. is a personal AI assistant, inspired by the vision of Jarvis. Rather th
 - **LLM-agnostic.** Swap between cloud and local models without rewriting anything.
 - **Extensible.** New abilities plug in as MCP servers.
 - **You stay in control.** Anything that acts on your behalf asks first.
+
+## Preview
+
+<p align="center">
+  <img src="docs/assets/hans-demo.gif" alt="H.A.N.S. voice interface: the orb reacts as Hans and the user take turns speaking, with live subtitles" width="800" />
+</p>
+
+<p align="center">
+  <em>The voice interface (demo mode). The orb glows cyan while Hans speaks and amber while you do, with live subtitles for both.</em>
+</p>
+
+<details>
+<summary>Full-resolution screenshot</summary>
+<br />
+<img src="docs/assets/hans-interface.png" alt="H.A.N.S. voice interface screenshot" />
+</details>
 
 ## How it works
 
