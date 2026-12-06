@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #02060c;
+  --foreground: #e6f4ff;
 }
 
 @theme inline {
@@ -12,15 +12,127 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* Faint HUD grid with a vignette, to sit with the logo's look. */
+.hud-grid {
+  background-image:
+    radial-gradient(ellipse at center, transparent 30%, var(--background) 75%),
+    linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+}
+
+/* Hans: a glass HUD panel with glowing corner brackets. */
+.caption-hans {
+  --bracket: rgba(125, 211, 252, 0.7);
+  background:
+    linear-gradient(var(--bracket), var(--bracket)) top left / 16px 1.5px,
+    linear-gradient(var(--bracket), var(--bracket)) top left / 1.5px 16px,
+    linear-gradient(var(--bracket), var(--bracket)) top right / 16px 1.5px,
+    linear-gradient(var(--bracket), var(--bracket)) top right / 1.5px 16px,
+    linear-gradient(var(--bracket), var(--bracket)) bottom left / 16px 1.5px,
+    linear-gradient(var(--bracket), var(--bracket)) bottom left / 1.5px 16px,
+    linear-gradient(var(--bracket), var(--bracket)) bottom right / 16px 1.5px,
+    linear-gradient(var(--bracket), var(--bracket)) bottom right / 1.5px 16px,
+    linear-gradient(180deg, rgba(14, 165, 233, 0.1), rgba(14, 165, 233, 0.03));
+  background-repeat: no-repeat;
+  box-shadow:
+    inset 0 0 0 1px rgba(56, 189, 248, 0.12),
+    0 0 40px -10px rgba(56, 189, 248, 0.35);
+  backdrop-filter: blur(10px);
+}
+
+/* You: a soft, warm card with an accent edge. */
+.caption-user {
+  border-radius: 1.25rem;
+  background: linear-gradient(180deg, rgba(251, 191, 36, 0.08), rgba(251, 191, 36, 0.02));
+  box-shadow:
+    inset 0 0 0 1px rgba(252, 211, 77, 0.16),
+    inset 0 1px 0 rgba(254, 243, 199, 0.12),
+    0 10px 40px -16px rgba(251, 191, 36, 0.35);
+  backdrop-filter: blur(10px);
+}
+
+/* Caption panel: eased in, then eased out when the line ends. */
+.subtitle-in {
+  animation: subtitle-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.subtitle-out {
+  animation: subtitle-out 0.45s cubic-bezier(0.4, 0, 1, 1) both;
+  pointer-events: none;
+}
+
+/* Words are laid out from the start; spoken ones fade into place. */
+.word {
+  display: inline-block;
+  white-space: pre;
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(4px);
+  transition:
+    opacity 0.45s ease-out,
+    filter 0.45s ease-out,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.6s ease;
+}
+.word-shown {
+  opacity: 1;
+  filter: blur(0);
+  transform: none;
+}
+.fade-in {
+  animation: fade-in 0.5s ease-out both;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes subtitle-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+}
+@keyframes subtitle-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.99);
+    filter: blur(2px);
+  }
+}
+
+/* Wordmark hologram effects. */
+.wm-sweep {
+  animation: wm-sweep 10s ease-in-out infinite;
+}
+@keyframes wm-sweep {
+  0%,
+  75% {
+    transform: skewX(-20deg) translateX(0);
+  }
+  100% {
+    transform: skewX(-20deg) translateX(1900px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wm-sweep,
+  .subtitle-in,
+  .subtitle-out,
+  .fade-in {
+    animation: none;
+  }
+  .word {
+    transition: none;
+  }
+  .subtitle-out {
+    opacity: 0;
+  }
 }
