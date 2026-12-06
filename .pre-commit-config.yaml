@@ -1,0 +1,15 @@
+# Setup once per clone:
+#   1. Install gitleaks and make sure it's on PATH (e.g. `winget install Gitleaks.Gitleaks`)
+#   2. pre-commit install
+# Run on all files:  pre-commit run --all-files
+#
+# `gitleaks-system` uses the installed gitleaks binary instead of compiling it
+# from source, which Windows Smart App Control blocks.
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks-system
+        # Upstream omits this for the -system variant; without it pre-commit
+        # passes filenames, gitleaks treats them as the repo path and scans nothing.
+        pass_filenames: false
